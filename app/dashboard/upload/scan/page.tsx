@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense,useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
     ArrowRight,
@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default function ScanPage() {
+const ScanPagecomp= ()=> {
     const router = useRouter();
     const searchParams = useSearchParams();
     const frameRef = useRef<HTMLDivElement | null>(null);
@@ -626,5 +626,14 @@ export default function ScanPage() {
                 </div>
             </section>
         </main>
+    );
+}
+
+
+export default function ScanPage(){
+    return(
+        <Suspense>
+            <ScanPagecomp />
+        </Suspense>
     );
 }
