@@ -1,5 +1,5 @@
 "use client";
-
+import React, {Suspense} from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
@@ -132,7 +132,7 @@ const blogPosts: BlogPost[] = [
 
 const POSTS_PER_PAGE = 6;
 
-export default function BlogPage() {
+const BlogPagecomp = ()=> {
     const searchParams = useSearchParams();
     const router = useRouter();
 
@@ -326,5 +326,15 @@ export default function BlogPage() {
                 </div>
             </section>
         </main>
+    );
+}
+
+
+export default function BlogPage (){
+
+    return(
+        <Suspense>
+            <BlogPagecomp />
+        </Suspense>
     );
 }
